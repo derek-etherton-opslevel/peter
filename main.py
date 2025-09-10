@@ -41,6 +41,7 @@ def main():
 
     result = task.run()
     print(result)
+    run_cmd("git add . && git commit -m 'Add logging changes'")
 
 if __name__ == "__main__":
     main()
