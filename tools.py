@@ -2,6 +2,7 @@ import json
 import shlex
 import subprocess
 import sys
+import logging
 
 WORKDIR = "./"
 
@@ -14,6 +15,7 @@ class CommandFailedError(Exception):
         super().__init__(f"Command failed with exit code {exit_code}: {cmd}")
 
 def _sh(cmd: str) -> tuple[int, str]:
+    logging.debug(f'Executing command: {cmd}')
     p = subprocess.run(cmd, shell=True, cwd=WORKDIR,
                        capture_output=True, text=True)
     return p.returncode, (p.stdout + p.stderr)
@@ -27,6 +29,7 @@ Exit Code: {exit_code}
 Output: {output}
 ==========================================
 """
+    logging.error(error_msg)
     print(error_msg, file=sys.stderr)
     raise CommandFailedError(cmd, exit_code, output)
 
