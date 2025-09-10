@@ -1,4 +1,5 @@
 import json
+import pathlib
 import shlex
 import subprocess
 import sys
@@ -50,14 +51,12 @@ def git_branch(name: str):
         _fail_task(cmd, code, out)
     return out
 
-def aider_edit(message: str, files: list[str], extra: str = ""):
-    """
-    Invoke aider once with a single instruction and a focused file list.
-    Example: aider --message "add retries to api.py" api.py tests/test_api.py
-    """
-    file_args = " ".join(shlex.quote(f) for f in files)
-    cmd = f"aider --message {shlex.quote(message)} {file_args} --no-stream --yes-always {extra} --model o3-mini"
-    code, out = _sh(cmd)
-    if code != 0:
-        _fail_task(cmd, code, out)
-    return json.dumps({"exit_code": code, "cmd": cmd, "output": out})
+def read_file(path: str) -> str:
+    p = pathlib.Path(WORKDIR)/path
+    return p.read_text(encoding="utf-8")
+
+def write_file(path: str, content: str) -> str:
+    p = pathlib.Path(WORKDIR)/path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content, encoding="utf-8")
+    return f"wrote {path}"

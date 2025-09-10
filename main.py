@@ -1,6 +1,6 @@
 import marvin
 
-from tools import aider_edit, git_branch, repo_files, run_cmd
+from tools import git_branch, read_file, repo_files, run_cmd, write_file
 
 # goal = """
 # I want to enable dependabot for my repository. Could you read the documentation and enable it for me?
@@ -13,6 +13,10 @@ from tools import aider_edit, git_branch, repo_files, run_cmd
 
 instructions = """
 I want to add some logging to my project. Could you add some logging to the project?
+
+Try and work one file at a time, don't try to make large sweeping changes at once.
+When you've decided what file to change
+
 Upon completion, please commit the changes.
 """
 
@@ -32,7 +36,8 @@ def main():
             run_cmd,
             repo_files,
             # git_branch,
-            aider_edit
+            read_file,
+            write_file
         ],
     )
 
