@@ -1,7 +1,6 @@
 import marvin
 
 from tools import aider_edit, git_branch, repo_files, run_cmd
-import logging
 
 # goal = """
 # I want to enable dependabot for my repository. Could you read the documentation and enable it for me?
@@ -18,8 +17,6 @@ Upon completion, please commit the changes.
 """
 
 def main():
-    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', filename='app.log', filemode='a')
-    logging.info("Starting main function")
 
     agent = marvin.Agent(
         name = "Senior Software Engineer",
