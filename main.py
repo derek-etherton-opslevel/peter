@@ -18,7 +18,7 @@ Upon completion, please commit the changes.
 """
 
 def main():
-    logging.basicConfig(level=logging.INFO)
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', filename='app.log', filemode='a')
     logging.info("Starting main function")
 
     agent = marvin.Agent(
