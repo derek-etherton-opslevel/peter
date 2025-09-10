@@ -1,19 +1,19 @@
-# Sample CODEOWNERS file
+# This is a sample CODEOWNERS file
+# CODEOWNERS documentation: https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/about-code-owners
 
-# These owners will be the default owners for everything in the repo.
-*       @global-owner1 @global-owner2
+# The '*' pattern will apply to all files in the repository.
+*       @your-github-username
 
-# Specify a CODEOWNERS file for specific directories or files
-/docs/   @doc-owner
+# Specify individual folders or files
+# example-folder/       @example-owner
+# file/specific-file.js @another-owner
 
-# Individual files can have different owners
-/build/script.sh @devops-owner
+# Set default owner for all Markdown files
+*.md    @docs-team
 
-# A directory and all its children
-/src/ @dev-owner
+# Team for specific areas
+src/    @dev-team
 
-# You can use email addresses if you prefer
-*.js    devs@example.com
-
-# Teams defined in the organization
-/__init__.py @org/team-name
+# More specific rules can override the more general ones
+src/components/        @frontend-team
+src/utils/             @backend-team
