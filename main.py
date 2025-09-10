@@ -27,7 +27,7 @@ def main():
     task = marvin.Task(
         instructions=instructions,
         agents=[agent],
-        # plan=True,
+        plan=True,
         tools=[
             run_cmd,
             repo_files,

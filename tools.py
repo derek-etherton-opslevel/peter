@@ -56,7 +56,7 @@ def aider_edit(message: str, files: list[str], extra: str = ""):
     Example: aider --message "add retries to api.py" api.py tests/test_api.py
     """
     file_args = " ".join(shlex.quote(f) for f in files)
-    cmd = f"aider --message {shlex.quote(message)} {file_args} --no-stream --yes-always {extra}"
+    cmd = f"aider --message {shlex.quote(message)} {file_args} --no-stream --yes-always {extra} --model o3-mini"
     code, out = _sh(cmd)
     if code != 0:
         _fail_task(cmd, code, out)
