@@ -1,0 +1,19 @@
+# Sample CODEOWNERS file
+
+# These owners will be the default owners for everything in the repo.
+*       @global-owner1 @global-owner2
+
+# Specify a CODEOWNERS file for specific directories or files
+/docs/   @doc-owner
+
+# Individual files can have different owners
+/build/script.sh @devops-owner
+
+# A directory and all its children
+/src/ @dev-owner
+
+# You can use email addresses if you prefer
+*.js    devs@example.com
+
+# Teams defined in the organization
+/__init__.py @org/team-name
