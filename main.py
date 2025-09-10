@@ -28,7 +28,12 @@ def main():
         instructions=instructions,
         agents=[agent],
         # plan=True,
-        tools=[run_cmd, repo_files, git_branch, aider_edit],
+        tools=[
+            run_cmd,
+            repo_files,
+            # git_branch,
+            aider_edit
+        ],
     )
 
     result = task.run()
