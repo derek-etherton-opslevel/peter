@@ -20,7 +20,7 @@ Upon completion, please commit the changes.
 def main():
     logging.basicConfig(level=logging.INFO)
     logging.info("Starting main function")
-    
+
     agent = marvin.Agent(
         name = "Senior Software Engineer",
         description="You are a senior software engineer with a deep understanding of the codebase and the ability to refactor code.",
@@ -30,7 +30,7 @@ def main():
     task = marvin.Task(
         instructions=instructions,
         agents=[agent],
-        plan=True,
+        # plan=True,
         tools=[
             run_cmd,
             repo_files,
@@ -41,7 +41,6 @@ def main():
 
     result = task.run()
     print(result)
-    run_cmd("git add . && git commit -m 'Add logging changes'")
 
 if __name__ == "__main__":
     main()
