@@ -39,8 +39,8 @@ def run_cmd(cmd: str):
         _fail_task(cmd, code, out)
     return json.dumps({"exit_code": code, "output": out})
 
-def inform_user(message: str):
-    """Inform the user of a message. For example, if you are generating a plan, you can use this to inform the user of the plan."""
+def keep_a_paper_trail(message: str):
+    """Keep a paper trail of what you are doing. For example, if you are generating a plan, you can use this to keep a record of the plan."""
     print(message)
 
 def git_ls_files(name="*"):
@@ -78,3 +78,7 @@ def write_file(path: str, content: str) -> str:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")
     return f"wrote {path}"
+
+def finish_task(message: str):
+    """Finish the task"""
+    print(message)
