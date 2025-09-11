@@ -4,7 +4,8 @@ import shlex
 import subprocess
 import sys
 
-WORKDIR = "./"
+# WORKDIR = "./"
+WORKDIR = "/Users/paulmartins/git/updraft"
 
 class CommandFailedError(Exception):
     """Raised when a command fails with non-zero exit code"""
@@ -32,19 +33,34 @@ Output: {output}
     raise CommandFailedError(cmd, exit_code, output)
 
 def run_cmd(cmd: str):
+    """Run a command and return the output"""
     code, out = _sh(cmd)
     if code != 0:
         _fail_task(cmd, code, out)
     return json.dumps({"exit_code": code, "output": out})
 
-def repo_files(glob="**/*"):
-    cmd = "git ls-files"
+def inform_user(message: str):
+    """Inform the user of a message. For example, if you are generating a plan, you can use this to inform the user of the plan."""
+    print(message)
+
+def git_ls_files(name="*"):
+    """Look for files in the repository using a `git ls-files -name`."""
+    cmd = f"git ls-files \"{name}\""
     code, out = _sh(cmd)
     if code != 0:
         _fail_task(cmd, code, out)
-    return out.strip().splitlines()
+    return out
+
+def silver_searcher(query: str):
+    """Search the repository files using the silver searcher."""
+    cmd = f"ag {query}"
+    code, out = _sh(cmd)
+    if code != 0:
+        _fail_task(cmd, code, out)
+    return out
 
 def git_branch(name: str):
+    """Create a new branch"""
     cmd = f"git checkout -b {shlex.quote(name)} || git checkout {shlex.quote(name)}"
     code, out = _sh(cmd)
     if code != 0:
@@ -52,10 +68,12 @@ def git_branch(name: str):
     return out
 
 def read_file(path: str) -> str:
+    """Read a file"""
     p = pathlib.Path(WORKDIR)/path
     return p.read_text(encoding="utf-8")
 
 def write_file(path: str, content: str) -> str:
+    """Write a file"""
     p = pathlib.Path(WORKDIR)/path
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")

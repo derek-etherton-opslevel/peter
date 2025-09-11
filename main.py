@@ -1,6 +1,13 @@
 import marvin
 
-from tools import git_branch, read_file, repo_files, run_cmd, write_file
+from tools import (
+    git_ls_files,
+    inform_user,
+    read_file,
+    run_cmd,
+    silver_searcher,
+    write_file,
+)
 
 # goal = """
 # I want to enable dependabot for my repository. Could you read the documentation and enable it for me?
@@ -12,16 +19,16 @@ from tools import git_branch, read_file, repo_files, run_cmd, write_file
 # """
 
 instructions = """
-I want to add some logging to my project. Could you add some logging to the project?
+Please add verbose comments to the entire codebase.
 
-Try and work one file at a time, don't try to make large sweeping changes at once.
-When you've decided what file to change
+First take time generating a plan, then execute the plan.
 
-Upon completion, please commit the changes.
+If you are required to make changes across multiple files, break those tasks out into smaller steps.
+If you look for a file, and the file does not exist, skip the task.
+If you are asked to search for a file, use the silver searcher to search the repository.
 """
 
 def main():
-
     agent = marvin.Agent(
         name = "Senior Software Engineer",
         description="You are a senior software engineer with a deep understanding of the codebase and the ability to refactor code.",
@@ -31,13 +38,14 @@ def main():
     task = marvin.Task(
         instructions=instructions,
         agents=[agent],
-        # plan=True,
+        plan=True,
         tools=[
             run_cmd,
-            repo_files,
-            # git_branch,
+            git_ls_files,
             read_file,
-            write_file
+            write_file,
+            inform_user,
+            silver_searcher,
         ],
     )
 
